@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quarkus-poc
+  labels:
+    app: quarkus-poc
+    backstage.io/kubernetes-id: quarkus-poc
+spec:
+  selector:
+    matchLabels:
+      app: quarkus-poc
+  template:
+    metadata:
+      labels:
+        app: quarkus-poc
+        backstage.io/kubernetes-id: quarkus-poc
+    spec:
+      containers:
+        - name: quarkus-poc
+          image: CHANGE_ME
+          ports:
+            - containerPort: 8080
+              name: http
+          resources:
+            limits:
+              cpu: 1
+              memory: 1024Mi

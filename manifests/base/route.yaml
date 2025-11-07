@@ -1,0 +1,16 @@
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: quarkus-poc
+  labels:
+    app: quarkus-poc
+    app.kubernetes.io/component: quarkus-poc
+    app.kubernetes.io/instance: quarkus-poc
+spec:
+  to:
+    kind: Service
+    name: quarkus-poc
+    weight: 100
+  port:
+    targetPort: http
+  wildcardPolicy: None

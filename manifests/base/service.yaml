@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: quarkus-poc
+  labels:
+    app: quarkus-poc
+    backstage.io/kubernetes-id: quarkus-poc
+spec:
+  type: ClusterIP
+  selector:
+    app: quarkus-poc
+  ports:
+    - port: 8080
+      protocol: TCP
+      name: http
